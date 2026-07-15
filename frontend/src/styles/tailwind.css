@@ -1,0 +1,16 @@
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+
+/* Los colores de las tarjetas de tratamiento (treatments.color en la BD, ej.
+   'bg-sky-50 border-sky-200') llegan como texto en tiempo de ejecución desde
+   la API — Tailwind v4 solo genera CSS para clases que puede ENCONTRAR EN EL
+   CÓDIGO FUENTE al momento de compilar, así que un className armado desde un
+   dato de la BD nunca se genera por su cuenta (bug real: 5 de 8 tratamientos
+   se veían sin fondo/borde en producción). @source inline() registra estas
+   clases explícitamente para que sí se generen.
+   Si agregas un tratamiento nuevo directamente en la BD con una combinación
+   de color que no esté en esta lista, agrégala aquí también o no se va a
+   pintar. */
+@source inline("bg-sky-50 border-sky-200 bg-amber-50 border-amber-200 bg-violet-50 border-violet-200 bg-emerald-50 border-emerald-200 bg-teal-50 border-teal-200 bg-rose-50 border-rose-200 bg-indigo-50 border-indigo-200 bg-fuchsia-50 border-fuchsia-200 bg-orange-50 border-orange-200 bg-lime-50 border-lime-200 bg-cyan-50 border-cyan-200 bg-pink-50 border-pink-200");
+
+@import 'tw-animate-css';
