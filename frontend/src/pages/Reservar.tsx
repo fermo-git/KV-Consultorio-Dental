@@ -187,11 +187,11 @@ export default function Reservar() {
   // Esto es solo para dar feedback inmediato al usuario: la validación real
   // y definitiva siempre ocurre en el servidor, nunca solo aquí.
   const FIELD_LIMITS: Record<string, { min?: number; max: number; pattern?: RegExp; message: string }> = {
-    name: { min: 2, max: 150, pattern: /^[\p{L}\s'.-]*$/u, message: "Solo letras y espacios, mín. 2 y máx. 150 caracteres." },
+    name: { min: 2, max: 40, pattern: /^[\p{L}\s'.-]*$/u, message: "Solo letras y espacios, mín. 2 y máx. 40 caracteres." },
     // El consultorio solo opera en Sonora/Hermosillo: sin lada de país, sin
     // espacios ni símbolos, siempre 10 dígitos exactos.
     phone: { min: 10, max: 10, pattern: /^[0-9]*$/, message: "Debe tener exactamente 10 dígitos, solo números." },
-    notes: { max: 500, message: "Máx. 500 caracteres." },
+    notes: { max: 200, message: "Máx. 200 caracteres." },
   };
 
   const isFieldValid = (field: string, value: string) => {
